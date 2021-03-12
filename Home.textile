@@ -1,4 +1,4 @@
-Setting up WSS with Apache
+# Setting up WSS with Apache
 
 We assume that your web-server is Apache and you are hosting example.com with it over SSL.
 With your favorite text editor (vim?) open the virtual host configuration file
@@ -36,7 +36,10 @@ Require all granted
 After these modifications in your Apache configuration, restart the server and connect to the WebSocket server using: wss://example.com/wss2/your_path
 Easy, right!? However, I faced this weird issue with the reverse proxy setup for Ratchet WebSocket server on Apache, my connections were dropping 20% of the time with browser showing 503 errors.
 I was able to eradicate this issue if I connected to the socket directly over WS protocol, which means the problem was somewhere with the connection between Apache and the unsecured WebSocket server with the reverse proxy setup as shown above. That’s why I chose to give Nginx’s reverse proxy setup a try and it worked out good for me! Connections were successful 100% of the time and people using WebSocket.in could rely on it.
-Setting up WSS with Nginx
+
+
+# Setting up WSS with Nginx
+
 Edit the server block for SSL configuration of your host example.com
 And add the following to it:
 upstream localhost{
